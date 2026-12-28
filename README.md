@@ -28,9 +28,11 @@ Abra o endereço exibido pelo Vite.
 O GitHub Actions publica automaticamente a versão de `main` no GitHub Pages:
 <https://luccascaranello-sys.github.io/MeuInvest/>.
 
-O deploy executa testes, lint e build antes de publicar. A configuração do
-Supabase continua opcional e deve ser feita separadamente para habilitar contas
-e sincronização na nuvem.
+Na primeira publicação, habilite **Settings → Pages → Build and deployment →
+Source: GitHub Actions**. Depois disso, cada atualização em `main` executa
+testes, lint e build antes de publicar. A configuração do Supabase continua
+opcional e deve ser feita separadamente para habilitar contas e sincronização
+na nuvem.
 
 ## Configuração opcional da nuvem
 
