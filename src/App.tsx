@@ -48,6 +48,7 @@ function App() {
   })
   const [portfolio, setPortfolio] = useState<Portfolio>(initialLoad.portfolio)
   const [selectedSliceId, setSelectedSliceId] = useState<string>()
+  const [pendingSliceId, setPendingSliceId] = useState<string>()
   const [status, setStatus] = useState('')
   const [startupError] = useState(initialLoad.error)
   const [autoPeriod, setAutoPeriod] = useState(5)
@@ -117,6 +118,7 @@ function App() {
     }
     setPortfolio({ ...portfolio, slices: [...portfolio.slices, slice] })
     setSelectedSliceId(slice.id)
+    setPendingSliceId(slice.id)
   }
 
   const saveSlice = (slice: PortfolioSlice) => {
@@ -127,6 +129,7 @@ function App() {
       ),
     })
     setSelectedSliceId(undefined)
+    setPendingSliceId(undefined)
   }
 
   const deleteSlice = (sliceId: string) => {
@@ -138,6 +141,18 @@ function App() {
       ...portfolio,
       slices: portfolio.slices.filter((slice) => slice.id !== sliceId),
     })
+    setSelectedSliceId(undefined)
+    setPendingSliceId(undefined)
+  }
+
+  const cancelSliceEdit = () => {
+    if (pendingSliceId) {
+      setPortfolio((current) => ({
+        ...current,
+        slices: current.slices.filter((slice) => slice.id !== pendingSliceId),
+      }))
+      setPendingSliceId(undefined)
+    }
     setSelectedSliceId(undefined)
   }
 
@@ -260,7 +275,7 @@ function App() {
           assets={assets}
           onSave={saveSlice}
           onDelete={deleteSlice}
-          onCancel={() => setSelectedSliceId(undefined)}
+          onCancel={cancelSliceEdit}
         />
       )}
 

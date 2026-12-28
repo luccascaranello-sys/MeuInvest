@@ -23,6 +23,15 @@ npm run dev
 
 Abra o endereço exibido pelo Vite.
 
+## Publicação
+
+O GitHub Actions publica automaticamente a versão de `main` no GitHub Pages:
+<https://luccascaranello-sys.github.io/MeuInvest/>.
+
+O deploy executa testes, lint e build antes de publicar. A configuração do
+Supabase continua opcional e deve ser feita separadamente para habilitar contas
+e sincronização na nuvem.
+
 ## Configuração opcional da nuvem
 
 Copie `.env.example` para `.env.local` e configure:
