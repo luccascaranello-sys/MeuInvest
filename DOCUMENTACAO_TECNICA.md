@@ -8,7 +8,7 @@ O frontend é uma aplicação React + TypeScript + Vite. O domínio financeiro �
 
 1. A interface altera o estado da carteira.
 2. `domain` valida identificadores e percentuais.
-3. `services` consulta fontes por adaptadores.
+3. `services` carrega o catálogo, as rentabilidades e as séries mensais publicadas pelo banco.
 4. `finance` calcula desempenho e simulações.
 5. `storage` persiste localmente ou no Supabase.
 6. `exports` gera CSV, XLSX ou PDF.
@@ -16,17 +16,20 @@ O frontend é uma aplicação React + TypeScript + Vite. O domínio financeiro �
 ## Módulos
 
 - `components`: gráfico, editor, histórico, simulação e autenticação.
-- `data`: categorias e ativos com tickers confirmados.
+- `data`: categorias e identificadores das carteiras anteriores.
 - `domain`: tipos e validação da carteira.
 - `finance`: retorno acumulado, anualizado, anual e carteira.
-- `services`: Yahoo Finance e seleção automática.
+- `services`: leitura da exportação pública e seleção automática.
 - `storage`: localStorage e Supabase.
 - `auth`: cadastro, login, recuperação e sessão.
 - `exports`: arquivos de entrega.
 
 ## Provedor financeiro
 
-`ProviderAdapter` define uma interface única. O adaptador Yahoo consulta o endpoint público de chart, usa preço ajustado quando disponível e aplica cache em memória por 15 minutos. Falhas são retornadas ao usuário; não há dados fictícios.
+`banco-dados` coleta e normaliza as fontes no SQLite. A exportação pública seleciona
+fontes autorizadas, organiza os cadastros por categoria e divide as séries em arquivos
+carregados sob demanda. O navegador mantém as consultas bem-sucedidas em memória
+durante a sessão e permite repetir as que falharem.
 
 ## Esquema opcional do Supabase
 
@@ -65,7 +68,5 @@ using (auth.uid() = user_id);
 
 ## Limitações
 
-- O Yahoo Finance pode bloquear CORS ou alterar seu endpoint.
-- O frontend não possui backend próprio para proxy de dados.
-- Dados de renda fixa pública/privada não foram inventados; categorias permanecem sem ativos confirmados até haver uma fonte adequada.
-- Conversão cambial, custos e impostos são explicitamente não presumidos.
+- A cobertura de séries varia por instrumento, prazo e licença. Veja o [relatório publicado](public/dados/COBERTURA.md).
+- Os retornos publicados são brutos de custos e impostos.

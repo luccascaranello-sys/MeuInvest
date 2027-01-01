@@ -48,5 +48,7 @@ describe('portfolio simulation', () => {
     )
 
     expect(result.accumulated).toBeCloseTo(0.5625)
+    expect(result.contributions[0].contribution).toBeCloseTo(0.1875)
+    expect(result.contributions[1].contribution).toBeCloseTo(0.375)
   })
 })

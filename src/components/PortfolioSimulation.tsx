@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { getAsset } from '../data/catalog'
 import type { Portfolio, PortfolioResult } from '../domain/types'
 import { simulatePortfolio } from '../finance/portfolio'
-import { getProvider } from '../services/providerRegistry'
+import { loadSeries, loadSliceAsset } from '../services/investdb'
 
 interface PortfolioSimulationProps {
   portfolio: Portfolio
@@ -16,6 +15,8 @@ export function PortfolioSimulation({ portfolio }: PortfolioSimulationProps) {
   const [results, setResults] = useState<{
     none: PortfolioResult
     annual: PortfolioResult
+    names: Map<string, string>
+    date: string
   }>()
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -32,16 +33,14 @@ export function PortfolioSimulation({ portfolio }: PortfolioSimulationProps) {
 
       const loaded = await Promise.all(
         selected.map(async (slice) => {
-          const asset = getAsset(slice.assetId ?? '')
+          const asset = await loadSliceAsset(slice)
           if (!asset) {
             throw new Error(`Ativo "${slice.assetId}" não encontrado.`)
           }
-          const series = await getProvider('yahoo').getHistoricalSeries(
-            asset,
-            period,
-          )
+          const series = await loadSeries(asset, period)
           return {
-            assetId: asset.id,
+            assetId: slice.id,
+            name: asset.name,
             weight: slice.percentage / 100,
             series,
           }
@@ -51,6 +50,8 @@ export function PortfolioSimulation({ portfolio }: PortfolioSimulationProps) {
       setResults({
         none: simulatePortfolio(loaded, 'none'),
         annual: simulatePortfolio(loaded, 'annual'),
+        names: new Map(loaded.map((asset) => [asset.assetId, asset.name])),
+        date: loaded[0].series.updatedAt,
       })
     } catch (caught) {
       setError(
@@ -105,7 +106,7 @@ export function PortfolioSimulation({ portfolio }: PortfolioSimulationProps) {
         <div className="contribution-list">
           {result.contributions.map((item) => (
             <span key={item.assetId}>
-              {getAsset(item.assetId)?.name ?? item.assetId}:{' '}
+              {results?.names.get(item.assetId) ?? item.assetId}:{' '}
               {formatPercent(item.contribution)}
             </span>
           ))}
@@ -126,9 +127,12 @@ export function PortfolioSimulation({ portfolio }: PortfolioSimulationProps) {
             Período
             <select
               value={period}
-              onChange={(event) =>
+              disabled={loading}
+              onChange={(event) => {
                 setPeriod(Number(event.currentTarget.value))
-              }
+                setResults(undefined)
+                setError('')
+              }}
             >
               {[1, 5, 10, 20].map((years) => (
                 <option key={years} value={years}>
@@ -148,8 +152,9 @@ export function PortfolioSimulation({ portfolio }: PortfolioSimulationProps) {
         </div>
       </div>
       <p className="notice">
-        Os cálculos usam dados reais consultados na origem. Custos, impostos,
-        distribuições e conversão cambial não são presumidos.
+        A simulação alinha séries mensais em reais e usa o tipo de retorno disponível para cada ativo.
+        Os valores são brutos de impostos e custos.
+        {results && ` Data-base: ${results.date}.`}
       </p>
       {error && <p className="error-message">{error}</p>}
       {results && (

@@ -19,17 +19,16 @@ Ao iniciar cada novo ano observado, o valor total é redistribuído aos pesos or
 
 - Custos de negociação não são presumidos.
 - Impostos não são presumidos.
-- Distribuições são usadas apenas quando o preço ajustado da origem as incorpora.
-- Conversão cambial não é aplicada automaticamente.
-- Inflação não é aplicada automaticamente.
+- O retorno total usa distribuições já incorporadas à série ou reinveste proventos de cobertura confirmada. A interface identifica as séries que medem variação de preço.
+- A consulta individual mostra separadamente o retorno real, quando há IPCA, e o retorno na moeda de origem, quando disponível.
 
 ## Conversão cambial
 
-O módulo `finance/currency.ts` converte uma série por uma série de taxa cambial alinhada por data. O usuário deve fornecer a taxa correta; a aplicação não cria taxas fictícias.
+Antes da exportação, o banco converte os valores para reais com a cotação da data de cada observação. Séries de preço médio mensal usam câmbio médio mensal. As séries para a simulação usam uma grade comum de fins de mês.
 
 ## Limitações
 
-- Séries com datas diferentes são alinhadas pela data mais próxima.
+- Períodos sem observações mensais suficientes ficam indisponíveis para a simulação.
 - Dados insuficientes geram erro explícito.
 - Não há garantia de comparabilidade entre instrumentos de mercados diferentes.
 - A aplicação não recomenda ativos ou apresenta o maior retorno como melhor investimento.

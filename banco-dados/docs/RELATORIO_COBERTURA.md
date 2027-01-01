@@ -1,0 +1,83 @@
+# Relatório de cobertura
+
+Data-base: **2026-11-30**. Gerado em 2027-01-01 17:51 UTC.
+
+**Carga provisória:** há números de espelhos no GitHub (fontes `espelho-*`), não das fontes oficiais. Refazer com os conectores oficiais antes de publicar.
+
+As colunas 1, 5, 10 e 20 anos contam ativos com rentabilidade **nominal em reais** preenchida.
+
+| Categoria | Ativos | Inativos | Com série | 1 ano | 5 anos | 10 anos | 20 anos |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Renda fixa pública brasileira | 151 | 92 | 151 | 55 | 14 | 7 | 4 |
+| Renda fixa privada brasileira | 16754 | 0 | 1 | 1 | 1 | 1 | 1 |
+| Renda fixa pública internacional | 5136 | 4670 | 0 | 0 | 0 | 0 | 0 |
+| Renda fixa privada internacional | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ações brasileiras | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ações americanas | 5590 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ações europeias | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ações de outros mercados | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Fundos brasileiros | 58080 | 26335 | 58080 | 22426 | 12952 | 6029 | 1603 |
+| Fundos internacionais | 310 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Fundos imobiliários brasileiros | 1789 | 207 | 1787 | 1027 | 395 | 65 | 0 |
+| REITs internacionais | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Dólar americano | 1 | 0 | 1 | 1 | 1 | 1 | 1 |
+| Euro | 1 | 0 | 1 | 1 | 1 | 1 | 1 |
+| Libra esterlina | 1 | 0 | 1 | 1 | 1 | 1 | 1 |
+| Franco suíço | 1 | 0 | 1 | 1 | 1 | 1 | 1 |
+| Iene japonês | 1 | 0 | 1 | 1 | 1 | 1 | 1 |
+| Ouro | 1 | 0 | 1 | 1 | 1 | 1 | 1 |
+| Prata | 1 | 0 | 1 | 1 | 1 | 1 | 1 |
+| Petróleo | 2 | 0 | 2 | 2 | 2 | 2 | 2 |
+| Bitcoin | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| Ethereum | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| ETFs brasileiros | 18 | 4 | 18 | 0 | 0 | 0 | 0 |
+| ETFs americanos | 5836 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ETFs europeus | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ETFs internacionais | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+## Fontes e pendências por categoria
+
+- **Renda fixa pública brasileira**: fontes bcb-sgs, tesouro. Vazios: ativo encerrado em (data); sem preço na data-base (368 campos); histórico insuficiente: série começa em (data) (156 campos).
+- **Renda fixa privada brasileira**: fontes bcb-sgs, cvm. Vazios: sem preço: a ANBIMA exige contrato para formar base de dados (67012 campos).
+- **Renda fixa pública internacional**: fontes treasury. Vazios: sem série de preços carregada (20544 campos).
+- **Renda fixa privada internacional**: nada carregado. Conector: `sem fonte gratuita (ver docs/FONTES.md)`.
+- **Ações brasileiras**: nada carregado. Conector: `b3`.
+- **Ações americanas**: fontes espelho-nasdaq. Vazios: sem preço: não há fonte gratuita com licença de exibição (ver docs/FONTES.md) (22360 campos).
+- **Ações europeias**: nada carregado. Conector: `esma`.
+- **Ações de outros mercados**: nada carregado. Conector: `b3 (BDRs); hkex; esma`.
+- **Fundos brasileiros**: fontes cvm. Vazios: ativo encerrado em (data); sem preço na data-base (105192 campos); histórico insuficiente: série começa em (data) (58815 campos).
+- **Fundos internacionais**: fontes espelho-nasdaq. Vazios: sem preço: não há fonte gratuita com licença de exibição (ver docs/FONTES.md) (1240 campos).
+- **Fundos imobiliários brasileiros**: fontes cvm. Vazios: faltam N meses de retorno (primeiro: (data)) (5661 campos); sem série de preços carregada (8 campos).
+- **REITs internacionais**: nada carregado. Conector: `sec-listas; hkex`.
+- **Dólar americano**: fontes bcb-ptax, espelho-h10. Vazios: nenhum campo vazio.
+- **Euro**: fontes bcb-ptax, espelho-h10. Vazios: nenhum campo vazio.
+- **Libra esterlina**: fontes bcb-ptax, espelho-h10. Vazios: nenhum campo vazio.
+- **Franco suíço**: fontes bcb-ptax, espelho-h10. Vazios: nenhum campo vazio.
+- **Iene japonês**: fontes bcb-ptax, espelho-h10. Vazios: nenhum campo vazio.
+- **Ouro**: fontes espelho-wb, worldbank. Vazios: nenhum campo vazio.
+- **Prata**: fontes worldbank. Vazios: nenhum campo vazio.
+- **Petróleo**: fontes espelho-eia. Vazios: nenhum campo vazio.
+- **Bitcoin**: fontes espelho-coinmetrics. Vazios: sem série de preços carregada (4 campos).
+- **Ethereum**: fontes espelho-coinmetrics. Vazios: sem série de preços carregada (4 campos).
+- **ETFs brasileiros**: fontes cvm. Vazios: série termina em (data), antes da data-base (56 campos); ativo encerrado em (data); sem preço na data-base (16 campos).
+- **ETFs americanos**: fontes espelho-nasdaq. Vazios: sem preço: não há fonte gratuita com licença de exibição (ver docs/FONTES.md) (23344 campos).
+- **ETFs europeus**: nada carregado. Conector: `esma`.
+- **ETFs internacionais**: nada carregado. Conector: `hkex; esma`.
+
+## Anomalias detectadas
+
+desatualizada: 5685, lacuna: 2008, nao_positivo: 1, salto: 5762
+
+## Última execução de cada conector
+
+| Conector | Status | Ativos | Cotações | Quando (UTC) |
+|---|---|---:|---:|---|
+| bcb-cambio | ok | 5 | 27610 | 2027-01-01 17:31 |
+| bcb-indices | ok | 3 | 13882 | 2027-01-01 17:31 |
+| cvm-fii | ok | 1789 | 84840 | 2027-01-01 17:49 |
+| cvm-fundos | ok | 58111 | 3915891 | 2027-01-01 17:33 |
+| cvm-ofertas | ok | 17314 | 0 | 2027-01-01 17:36 |
+| espelhos | ok | 11746 | 69982 | 2026-12-30 01:18 |
+| tesouro | ok | 150 | 180305 | 2027-01-01 17:49 |
+| treasury-lista | ok | 5136 | 0 | 2027-01-01 17:40 |
+| worldbank | ok | 2 | 1606 | 2027-01-01 17:33 |

@@ -57,6 +57,7 @@ export const simulatePortfolio = (
   const initialValues = new Map<string, number>()
   const previousPoints = new Map<string, HistoricalPoint>()
   const currentValues = new Map<string, number>()
+  const rebalanceGains = new Map<string, number>()
   for (const asset of assets) {
     const first = asset.series.points[0]
     if (!first || first.value <= 0) {
@@ -99,9 +100,11 @@ export const simulatePortfolio = (
         const current = currentValues.get(asset.assetId) ?? asset.weight
         const ratio =
           previous && previous.value > 0 ? point.value / previous.value : 1
-        currentValues.set(asset.assetId, current * ratio)
+        const next = current * ratio
+        currentValues.set(asset.assetId, next)
+        rebalanceGains.set(asset.assetId, (rebalanceGains.get(asset.assetId) ?? 0) + next - current)
         previousPoints.set(asset.assetId, point)
-        value += currentValues.get(asset.assetId) ?? 0
+        value += next
       }
     }
     previousYear = year
@@ -117,6 +120,9 @@ export const simulatePortfolio = (
 
   const annualReturns = calculateAnnualReturns(evolution)
   const contributions = assets.map((asset) => {
+    if (rebalanceMode === 'annual') {
+      return { assetId: asset.assetId, contribution: rebalanceGains.get(asset.assetId) ?? 0 }
+    }
     const initial = initialValues.get(asset.assetId) ?? 0
     const lastPoint = findClosestPoint(asset.series.points, last.date)
     if (!lastPoint) {

@@ -1,0 +1,8 @@
+# Fontes e licenças dos dados
+
+Os JSONs do MeuInvest incluem seleções de registros, rentabilidades calculadas, conversões cambiais e séries mensais derivadas. A exportação inclui a autoria da fonte no arquivo `manifesto.json`.
+
+- Os dados derivados do Banco Central do Brasil, da Comissão de Valores Mobiliários e do Tesouro Nacional estão disponíveis sob a [licença ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Fontes originais [PTAX](https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/documentacao), [Selic, série 11](https://dadosabertos.bcb.gov.br/dataset/11-taxa-de-juros---selic), [SGS, CDI e IPCA](https://www3.bcb.gov.br/sgspub/), [CVM](https://dados.cvm.gov.br/), [preços do Tesouro Direto](https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3) e [cupons do Tesouro Direto](https://www.tesourotransparente.gov.br/ckan/dataset/resgates-do-tesouro-direto).
+- Os preços de ouro e prata vêm do Banco Mundial, [Pink Sheet](https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/world-bank-commodities-price-data-the-pink-sheet), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). A série pública usa médias mensais, com conversão pelo câmbio médio do mês.
+- Os preços à vista do Brent e do WTI vêm da [U.S. Energy Information Administration](https://www.eia.gov/petroleum/prices/), com carregamento inicial pelo [espelho datasets/oil-prices](https://github.com/datasets/oil-prices) sob PDDL.
+- O cadastro de títulos do Tesouro americano vem de [TreasuryDirect](https://www.treasurydirect.gov/auctions/auction-query/).

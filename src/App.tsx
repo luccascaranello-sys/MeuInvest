@@ -1,13 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AuthPanel } from './components/AuthPanel'
 import { CloudPanel } from './components/CloudPanel'
 import { PieChart } from './components/PieChart'
 import { PortfolioSimulation } from './components/PortfolioSimulation'
 import { SliceEditor } from './components/SliceEditor'
-import { assets, categories, getCategory } from './data/catalog'
+import { categories, getCategory } from './data/catalog'
 import { validatePortfolio } from './domain/portfolio'
 import type { Portfolio, PortfolioSlice } from './domain/types'
 import { selectAssetsAutomatically } from './services/autoSelect'
+import { getManifest } from './services/investdb'
 import { savePortfolioToCloud } from './storage/cloud'
 import {
   loadLocalPortfolio,
@@ -52,8 +53,16 @@ function App() {
   const [status, setStatus] = useState('')
   const [startupError] = useState(initialLoad.error)
   const [autoPeriod, setAutoPeriod] = useState(5)
+  const [selecting, setSelecting] = useState(false)
+  const [manifest, setManifest] = useState<Awaited<ReturnType<typeof getManifest>>>()
   const [authOpen, setAuthOpen] = useState(false)
   const [cloudOpen, setCloudOpen] = useState(false)
+
+  useEffect(() => {
+    let current = true
+    void getManifest().then((data) => { if (current) setManifest(data) }, () => {})
+    return () => { current = false }
+  }, [])
 
   const validation = validatePortfolio(portfolio)
   const selectedSlice = portfolio.slices.find(
@@ -88,25 +97,32 @@ function App() {
   }
 
   const autoSelect = async () => {
-    setStatus('Consultando históricos reais...')
+    setSelecting(true)
+    setStatus('Consultando rentabilidades publicadas…')
     try {
       const result = await selectAssetsAutomatically(portfolio, autoPeriod)
-      setPortfolio({ ...portfolio, slices: result.slices })
+      setPortfolio((current) => ({
+        ...current,
+        slices: current.slices.map((slice) => {
+          const index = portfolio.slices.indexOf(slice)
+          return index < 0 ? slice : result.slices[index]
+        }),
+      }))
       const missing = result.missingCategories
         .map((id) => getCategory(id)?.name ?? id)
         .join(', ')
       const detail = missing
         ? `Sem ativos elegíveis suficientes em: ${missing}.`
         : 'Seleção automática concluída.'
-      setStatus(
-        `${detail}${result.errors.length ? ` ${result.errors.length} consulta(s) falharam.` : ''}`,
-      )
+      setStatus(detail)
     } catch (error) {
       setStatus(
         error instanceof Error
           ? error.message
           : 'Falha na seleção automática.',
       )
+    } finally {
+      setSelecting(false)
     }
   }
 
@@ -241,7 +257,7 @@ function App() {
                 ))}
               </select>
             </label>
-            <button type="button" className="secondary-button" onClick={autoSelect}>
+            <button type="button" className="secondary-button" onClick={autoSelect} disabled={selecting}>
               Selecionar por rentabilidade
             </button>
           </div>
@@ -266,13 +282,25 @@ function App() {
         )}
       </section>
 
-      <PortfolioSimulation portfolio={portfolio} />
+      {manifest && (
+        <details className="notice">
+          <summary>Cobertura dos dados · {manifest.date}</summary>
+          <ul>
+            {categories.map((category) => (
+              <li key={category.id}>{category.name} · {manifest.coverage[category.id]?.withReturns ?? 0} com rentabilidade</li>
+            ))}
+          </ul>
+          <p>{manifest.notice}</p>
+          <p><a href={`${import.meta.env.BASE_URL}dados/LICENCAS.md`}>Fontes e licenças dos dados</a></p>
+        </details>
+      )}
+      <PortfolioSimulation key={JSON.stringify(portfolio.slices)} portfolio={portfolio} />
 
       {selectedSlice && (
         <SliceEditor
+          key={selectedSlice.id}
           slice={selectedSlice}
           categories={categories}
-          assets={assets}
           onSave={saveSlice}
           onDelete={deleteSlice}
           onCancel={cancelSliceEdit}

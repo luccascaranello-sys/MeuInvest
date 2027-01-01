@@ -2,25 +2,35 @@ import { jsPDF } from 'jspdf'
 import autoTable from 'jspdf-autotable'
 import writeXlsxFile from 'write-excel-file/browser'
 import type { Portfolio } from '../domain/types'
-import { getAsset, getCategory } from '../data/catalog'
+import { getCategory } from '../data/catalog'
+import { getManifest, loadSliceAsset } from '../services/investdb'
 
 export type ExportFormat = 'csv' | 'xlsx' | 'pdf'
 
-const buildRows = (portfolio: Portfolio) =>
-  portfolio.slices.map((slice) => {
+const periods = [1, 5, 10, 20]
+
+const buildRows = (portfolio: Portfolio) => Promise.all(
+  portfolio.slices.map(async (slice) => {
     const category = getCategory(slice.categoryId)
-    const asset = slice.assetId ? getAsset(slice.assetId) : undefined
+    const asset = slice.assetId ? await loadSliceAsset(slice) : undefined
+    const manifest = asset ? await getManifest() : undefined
+    const sources = new Set(Object.values(asset?.returns ?? {}).map((item) =>
+      manifest?.sources[item.source]?.nome ?? item.source))
     return [
       portfolio.name,
       category?.name ?? slice.categoryId,
       asset?.name ?? 'Não selecionado',
       asset?.ticker ?? 'Não informado',
       slice.percentage,
-      asset?.source ?? 'Não informado',
-      'Histórico não consultado',
-      new Date().toISOString(),
+      [...sources].join(' / ') || asset?.source || '',
+      ...periods.map((period) => {
+        const result = asset?.returns[period]
+        return result ? `${(result.value * 100).toFixed(2)}% (${result.basis === 'total' ? 'total' : 'preço'})` : ''
+      }),
+      manifest?.date ?? '',
     ]
-  })
+  }),
+)
 
 const downloadBlob = (blob: Blob, fileName: string): void => {
   const url = URL.createObjectURL(blob)
@@ -31,14 +41,17 @@ const downloadBlob = (blob: Blob, fileName: string): void => {
   URL.revokeObjectURL(url)
 }
 
-const csvEscape = (value: string | number): string =>
-  `"${String(value).replaceAll('"', '""')}"`
+const csvEscape = (value: string | number): string => {
+  const text = String(value)
+  const prefix = typeof value === 'string' && /^\s*[=+\-@]/.test(text) ? "'" : ''
+  return `"${prefix}${text.replaceAll('"', '""')}"`
+}
 
 export const exportPortfolio = async (
   portfolio: Portfolio,
   format: ExportFormat,
 ): Promise<void> => {
-  const rows = buildRows(portfolio)
+  const rows = await buildRows(portfolio)
   const headers = [
     'Carteira',
     'Categoria',
@@ -46,7 +59,7 @@ export const exportPortfolio = async (
     'Ticker',
     'Percentual',
     'Fonte',
-    'Rentabilidade',
+    ...periods.map((period) => `Retorno em BRL (${period} a.)`),
     'Data de referência',
   ]
   const safeName = portfolio.name.replace(/[^a-zA-Z0-9-_]/g, '-')

@@ -8,7 +8,7 @@ Plataforma web para construir, visualizar, analisar e gerenciar carteiras de inv
 - Adição, edição e exclusão de fatias.
 - Categorias amplas e ativos com identificadores financeiros confirmados.
 - Seleção manual com histórico individual para períodos de 1, 5, 10 ou 20 anos.
-- Seleção automática por rentabilidade histórica sem repetir ativos.
+- Seleção automática por rentabilidade histórica sem repetir ativos. A seleção usa séries em reais e exclui índices de referência e ativos inativos.
 - Cálculo consolidado com e sem rebalanceamento anual.
 - Salvamento local no navegador.
 - Cadastro, login, recuperação de senha e salvamento opcional no Supabase.
@@ -65,9 +65,21 @@ npm audit
 - `src/auth`: autenticação Supabase.
 - `src/exports`: CSV, XLSX e PDF.
 
-## Limitações
+## Banco de ativos
 
-- Dados históricos são consultados em tempo real no Yahoo Finance; a disponibilidade depende da rede, CORS e regras da origem.
-- Categorias sem ativos confirmados permanecem disponíveis, mas não podem receber seleção automática.
-- Custos, impostos, distribuições e conversão cambial não são presumidos.
-- O Supabase somente funciona após configurar o projeto e aplicar o esquema documentado.
+O site carrega o catálogo e as séries mensais da exportação estática em `public/dados`.
+O [relatório de cobertura](public/dados/COBERTURA.md) enumera os ativos e prazos por categoria.
+O [mapa de fontes](banco-dados/docs/FONTES.md) registra origens, termos de uso e lacunas.
+Os relatórios e gráficos identificam a data-base, a fonte e o tipo de retorno. O cálculo
+em reais usa a cotação do período. Quando houver IPCA para as datas de referência, a
+consulta individual também mostra o retorno real. Os índices Selic e CDI são referências.
+
+O [banco SQLite e as instruções de carga](banco-dados/README.md) ficam em `banco-dados`.
+O workflow de publicação atualiza as fontes todo dia 20 de cada mês. Também pode ser
+executado manualmente com a opção **Atualizar o banco a partir das fontes antes de publicar**.
+Os segredos opcionais `EIA_API_KEY` e `SEC_USER_AGENT` habilitam os conectores oficiais
+correspondentes. A publicação usa JSON com fontes autorizadas e mantém o SQLite no cache do workflow.
+
+Custos e impostos do investidor ficam fora dos cálculos. A disponibilidade de cada título,
+fundo e histórico depende das fontes documentadas. As contas e a sincronização dependem
+da configuração opcional do Supabase.

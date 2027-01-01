@@ -67,15 +67,6 @@ export interface PortfolioResult {
   rebalanceMode: 'none' | 'annual'
 }
 
-export interface ProviderAdapter {
-  id: string
-  name: string
-  getHistoricalSeries(
-    asset: Asset,
-    periodYears: number,
-  ): Promise<HistoricalSeries>
-}
-
 export interface ValidationResult {
   valid: boolean
   errors: string[]

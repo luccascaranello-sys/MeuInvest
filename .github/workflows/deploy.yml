@@ -4,19 +4,28 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      atualizar_dados:
+        description: Atualizar o banco a partir das fontes antes de publicar
+        type: boolean
+        default: false
+  schedule:
+    - cron: "0 9 20 * *"
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 200
     steps:
       - name: Configure SHA-256 Git object format
         run: git config --global init.defaultObjectFormat sha256
@@ -27,12 +36,54 @@ jobs:
           cache: npm
       - uses: actions/configure-pages@v5
         id: pages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest
+        working-directory: banco-dados
+      - uses: actions/cache@v4
+        if: github.event_name == 'schedule' || inputs.atualizar_dados
+        with:
+          path: banco-dados/dados
+          key: meuinvest-sqlite-${{ github.run_id }}
+          restore-keys: meuinvest-sqlite-
+      - name: Atualizar dados públicos
+        if: github.event_name == 'schedule' || inputs.atualizar_dados
+        working-directory: banco-dados
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          WORLDBANK_XLSX_URL: ${{ vars.WORLDBANK_XLSX_URL }}
+        run: python -m investdb.site --atualizar
+      - name: Recuperar a publicação mensal mais recente
+        if: github.event_name != 'schedule' && !inputs.atualizar_dados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" \
+            -f name=meuinvest-dados -f per_page=25 \
+            --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main")][0].workflow_run.id // empty')
+          if [ -n "$run_id" ]; then
+            gh run download "$run_id" --name meuinvest-dados --dir "$RUNNER_TEMP/meuinvest-dados"
+            current=$(jq -r .date public/dados/manifesto.json)
+            monthly=$(jq -r .date "$RUNNER_TEMP/meuinvest-dados/manifesto.json")
+            if [[ "$monthly" > "$current" ]]; then
+              mv public/dados "$RUNNER_TEMP/meuinvest-base"
+              mv "$RUNNER_TEMP/meuinvest-dados" public/dados
+            fi
+          fi
       - run: npm ci
       - run: npm test
       - run: npm run lint
       - run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'schedule' || inputs.atualizar_dados
+        with:
+          name: meuinvest-dados
+          path: public/dados
+          retention-days: 90
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
