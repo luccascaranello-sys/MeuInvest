@@ -8,11 +8,11 @@ As colunas de prazo contam ativos com retorno nominal em reais. Incluem referên
 | Renda fixa privada brasileira | 16754 | 1 | 1 | 1 | 1 | Banco Central do Brasil - SGS, CVM - Portal Dados Abertos |
 | Renda fixa pública internacional | 5136 | 0 | 0 | 0 | 0 | US Treasury - TreasuryDirect e FedInvest |
 | Renda fixa privada internacional | 0 | 0 | 0 | 0 | 0 | — |
-| Ações brasileiras | 0 | 0 | 0 | 0 | 0 | — |
-| Ações americanas | 0 | 0 | 0 | 0 | 0 | — |
+| Ações brasileiras | 782 | 197 | 154 | 48 | 0 | CVM - Composição e Diversificação das Aplicações |
+| Ações americanas | 6 | 5 | 1 | 0 | 0 | CVM - CDA, investimento no exterior |
 | Ações europeias | 0 | 0 | 0 | 0 | 0 | — |
 | Ações de outros mercados | 0 | 0 | 0 | 0 | 0 | — |
-| Fundos brasileiros | 58080 | 22426 | 12952 | 6029 | 1603 | CVM - Portal Dados Abertos |
+| Fundos brasileiros | 58079 | 22426 | 12952 | 6029 | 1603 | CVM - Portal Dados Abertos |
 | Fundos internacionais | 0 | 0 | 0 | 0 | 0 | — |
 | Fundos imobiliários brasileiros | 1789 | 1027 | 395 | 65 | 0 | CVM - Portal Dados Abertos |
 | REITs internacionais | 0 | 0 | 0 | 0 | 0 | — |
@@ -26,9 +26,9 @@ As colunas de prazo contam ativos com retorno nominal em reais. Incluem referên
 | Petróleo | 2 | 2 | 2 | 2 | 2 | Espelho GitHub datasets/oil-prices (EIA) |
 | Bitcoin | 0 | 0 | 0 | 0 | 0 | — |
 | Ethereum | 0 | 0 | 0 | 0 | 0 | — |
-| ETFs brasileiros | 18 | 0 | 0 | 0 | 0 | CVM - Portal Dados Abertos |
-| ETFs americanos | 0 | 0 | 0 | 0 | 0 | — |
-| ETFs europeus | 0 | 0 | 0 | 0 | 0 | — |
+| ETFs brasileiros | 210 | 64 | 22 | 0 | 0 | CVM - Portal Dados Abertos, CVM - Composição e Diversificação das Aplicações |
+| ETFs americanos | 2 | 1 | 1 | 0 | 0 | CVM - CDA, investimento no exterior |
+| ETFs europeus | 2 | 2 | 0 | 0 | 0 | CVM - CDA, investimento no exterior |
 | ETFs internacionais | 0 | 0 | 0 | 0 | 0 | — |
 
 Consulte o [mapa de fontes](../../banco-dados/docs/FONTES.md) para as lacunas e licenças.

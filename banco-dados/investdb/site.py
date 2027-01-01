@@ -213,8 +213,8 @@ def main():
     with db.conectar(args.db) as conn:
         db.inicializar(conn)
         if args.atualizar:
-            fontes = ["bcb-cambio", "bcb-indices", "tesouro", "cvm-fii", "cvm-fundos", "cvm-ofertas",
-                      "worldbank", "espelho-petroleo", "treasury-lista"]
+            fontes = ["bcb-cambio", "bcb-indices", "tesouro", "cvm-fii", "cvm-fundos", "cvm-ofertas", "cvm-cda",
+                      "cvm-cda-exterior", "worldbank", "espelho-petroleo", "treasury-lista"]
             if os.environ.get("EIA_API_KEY"):
                 fontes.append("eia")
             if os.environ.get("SEC_USER_AGENT"):

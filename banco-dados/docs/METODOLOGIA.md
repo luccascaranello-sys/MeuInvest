@@ -28,3 +28,29 @@
 - Listas atuais (Nasdaq, HKEX) não trazem o que saiu de bolsa antes da primeira carga: há viés de sobrevivência
   nessas categorias. B3, CVM e ESMA trazem encerrados.
 - FedInvest: o preço é tratado como limpo (premissa a conferir).
+
+## Valores unitários a partir do CDA
+
+A CVM publica o valor de mercado e a quantidade das posições declaradas por fundos.
+Para ações e ETFs brasileiros, a série usa o valor unitário em centavos quando a
+posição reconcilia com esse valor e pelo menos três raízes de CNPJ concordam. O valor
+escolhido precisa representar 80% ou mais das raízes presentes na amostra.
+
+Para os ativos no exterior, o mesmo cadastro é combinado com a confirmação do ticker
+e do mercado na bolsa ou no emissor. A série usa um valor unitário efetivamente
+declarado em reais. A conciliação aceita variação de até 0,2% nas demais posições,
+pois as contas dos fundos podem usar taxas de câmbio diferentes. Pelo menos duas
+raízes precisam concordar ao centavo e, no mínimo, três precisam passar pela
+conciliação. As séries estrangeiras do CDA apresentam variação em BRL.
+
+Os prazos exigem marcações concordantes em todas as competências entre as datas
+de referência. A metodologia não soma dividendos e exclui prazos com saltos que
+podem refletir desdobramentos ou grupamentos sem registro de ajuste.
+
+- [CVM, Composição e Diversificação das Aplicações](https://dados.cvm.gov.br/dataset/fi-doc-cda)
+- [Nasdaq, identificação das ações](https://www.nasdaq.com/market-activity/quotes/sec-filings)
+- [State Street, SPY](https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy)
+- [Invesco, QQQ](https://www.invesco.com/us/en/financial-products/etfs/invesco-qqq-trust-series-1.html)
+- [iShares, CSPX](https://www.ishares.com/uk/individual/en/products/253743/cspx)
+- [iShares, IWDA](https://www.ishares.com/gls-download/literature/fact-sheet/swda-ishares-core-msci-world-ucits-etf-fund-fact-sheet-en-gb.pdf#page=3)
+- [Vanguard, VWRA](https://www.vanguard.co.uk/professional/product/etf/equity/9679/ftse-all-world-ucits-etf-usd-accumulating)

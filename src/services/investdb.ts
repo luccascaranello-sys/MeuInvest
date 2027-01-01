@@ -89,7 +89,9 @@ export function loadCategory(categoryId: string): Promise<CatalogAsset[]> {
     const matched = new Set<string>()
     const result: CatalogAsset[] = published.map((item) => {
       const existing = item.active && item.ticker
-        ? legacy.find((asset) => asset.ticker === item.ticker && !matched.has(asset.id))
+        ? legacy.find((asset) =>
+          !matched.has(asset.id) && (asset.ticker === item.ticker ||
+            (item.market === 'Brasil' && asset.ticker.replace(/\.SA$/, '') === item.ticker)))
         : undefined
       if (existing) matched.add(existing.id)
       return {

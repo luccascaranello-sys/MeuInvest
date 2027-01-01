@@ -1,11 +1,12 @@
 """Registro dos conectores. Cada um recebe (conn, contadores, args, cliente)."""
-from . import b3, bcb, commodities, cripto, cvm, esma, espelhos, hkex, nasdaq, precos, sec, tesouro, tesouro_eua
+from . import b3, bcb, commodities, cripto, cvm, cvm_cda, cvm_cda_exterior, esma, espelhos, hkex, nasdaq, precos, sec, tesouro, tesouro_eua
 
 CONECTORES = {
     "bcb-cambio": bcb.carregar_cambio, "bcb-indices": bcb.carregar_indices, "tesouro": tesouro.carregar,
     "treasury": tesouro_eua.carregar, "treasury-lista": tesouro_eua.carregar_lista,
     "b3": b3.carregar, "cvm-fundos": cvm.carregar_fundos,
-    "cvm-fii": cvm.carregar_fii, "cvm-ofertas": cvm.carregar_ofertas, "nasdaq": nasdaq.carregar,
+    "cvm-fii": cvm.carregar_fii, "cvm-ofertas": cvm.carregar_ofertas, "cvm-cda": cvm_cda.carregar, "nasdaq": nasdaq.carregar,
+    "cvm-cda-exterior": cvm_cda_exterior.carregar,
     "sec-listas": sec.carregar_listas, "sec-nport": sec.carregar_nport, "esma": esma.carregar,
     "hkex": hkex.carregar, "eia": commodities.carregar_eia, "worldbank": commodities.carregar_worldbank,
     "cripto": cripto.carregar, "tiingo": precos.carregar_tiingo, "csv-cotacoes": precos.carregar_csv_cotacoes,

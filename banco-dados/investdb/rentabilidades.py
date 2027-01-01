@@ -80,6 +80,12 @@ def periodo(ativo, serie, dados, eventos, cobertura, data_base: date, anos: int)
             raise SemDados(f"histórico insuficiente: série começa em {dados[0][0]}")
         raise SemDados(f"lacuna na série perto de {alvo.isoformat()}")
     d0, d1 = inicio[0], fim[0]
+    if serie["fonte_id"] in ("cvm-cda", "cvm-cda-ext"):
+        meses_com_dados = {d[:7] for d, _ in dados if d0 <= d <= d1}
+        meses = [alvo.isoformat()[:7], *calculo.meses_entre(alvo, data_base)]
+        faltam = [mes for mes in meses if mes not in meses_com_dados]
+        if faltam:
+            raise SemDados(f"sem marcação concordante no CDA em {faltam[0]}")
     if serie["base"] == "total":
         return calculo.retorno_periodo(dados, [], d0, d1), "total", d0, d1
     if serie["tipo"] in ("fechamento", "cota") and ativo["tipo"] in TIPOS_NEGOCIADOS:
@@ -111,6 +117,10 @@ def observacao(ativo, serie, tipo_fonte: str):
         partes.append("variação do preço unitário, sem reinvestimento de amortizações")
     if tipo_fonte == "espelho":
         partes.append("carga provisória via espelho")
+    if serie["fonte_id"] == "cvm-cda":
+        partes.append("valor de mercado por unidade nas carteiras declaradas à CVM; sem ajuste de proventos ou desdobramentos")
+    if serie["fonte_id"] == "cvm-cda-ext":
+        partes.append("valor de mercado por unidade declarado em reais à CVM; sem ajuste de proventos ou desdobramentos")
     return "; ".join(partes) or None
 
 
