@@ -88,6 +88,20 @@ FONTES = [
      "https://data.ecb.europa.eu/data/datasets/EXR", "oficial", "Taxas EUR/BRL e EUR/KRW para conversão cambial",
      "Diário, desde 1999 ou 2000 conforme a moeda", "Gratuito", "API do BCE",
      "Citar o Banco Central Europeu", "com_atribuicao", "2027-01-01"),
+    ("sparcero", "Market data by Sparcero", "https://fileservice.sparcero.com/",
+     "bolsa", "Negócios publicados nos mercados europeus ao abrigo da MiFID II",
+     "Histórico de Xetra e Stuttgart desde setembro de 2025", "Gratuito", "Arquivos diários com atribuição",
+     "MiFID II / MiFIR. Exibição gratuita com o crédito Market data by Sparcero",
+     "com_atribuicao", "2027-01-01"),
+    ("cmf-chile", "Comisión para el Mercado Financiero — Chile",
+     "https://www.cmfchile.cl/cmf/principal/Entidades-Fiscalizadas/Mercado-de-Valores/Fondos-de-Inversion-Rescatables/",
+     "oficial", "Valores patrimoniais diários por cota de ETFs da Bolsa de Santiago",
+     "Desde o início de cada série", "Gratuito", "Consulta pública Valores Cuota por registro e período",
+     "A CMF autoriza a reprodução com atribuição da fonte", "com_atribuicao", "2027-01-01"),
+    ("bis-xru", "Bank for International Settlements — Bilateral exchange rates (WS_XRU)",
+     "https://data.bis.org/topics/XRU", "oficial", "Câmbios CLP/USD e BRL/USD para converter CLP em BRL",
+     "Diário", "Gratuito", "Arquivo CSV oficial do BIS",
+     "Citar o BIS. Inclusão sem cobrança adicional e sem sugerir endosso", "com_atribuicao", "2027-01-01"),
     ("eia", "EIA - preços à vista de petróleo", "https://api.eia.gov", "oficial",
      "Brent e WTI à vista", "Diário desde 1986/1987", "Gratuito", "Exige chave de API",
      "Obra do governo dos EUA; citar a EIA", "permitida", None),
@@ -123,21 +137,20 @@ FONTES = [
 
 _PAGO = "sem preço: não há fonte gratuita com licença de exibição (ver docs/FONTES.md)"
 MOTIVO_SEM_SERIE = {
-    "acoes-us": _PAGO, "etfs-us": _PAGO, "reits-int": _PAGO, "acoes-eu": _PAGO, "acoes-outros": _PAGO,
-    "etfs-eu": _PAGO, "etfs-int": _PAGO, "fundos-int": _PAGO,
+    "acoes-us": _PAGO, "etfs-us": _PAGO, "reits-int": _PAGO, "acoes-outros": _PAGO,
+    "etfs-eu": _PAGO, "fundos-int": _PAGO,
     "renda-fixa-privada-br": "sem preço: a ANBIMA exige contrato para formar base de dados",
-    "renda-fixa-privada-int": _PAGO,
 }
 MOTIVO_PADRAO = "sem série de preços carregada"
 
 CONECTOR_POR_CATEGORIA = {
     "renda-fixa-publica-br": "tesouro; bcb-indices", "renda-fixa-privada-br": "cvm-ofertas; bcb-indices",
-    "renda-fixa-publica-int": "bundesbank; treasury-lista", "renda-fixa-privada-int": "sem fonte gratuita (ver docs/FONTES.md)",
-    "acoes-br": "b3", "acoes-us": "nasdaq + sec-listas (lista); tiingo (preços, licença)", "acoes-eu": "esma",
+    "renda-fixa-publica-int": "bundesbank; treasury-lista", "renda-fixa-privada-int": "sparcero",
+    "acoes-br": "b3", "acoes-us": "nasdaq + sec-listas (lista); tiingo (preços, licença)", "acoes-eu": "sparcero; esma",
     "acoes-outros": "krx; hkex; esma", "fundos-br": "cvm-fundos", "fundos-int": "cvm-cda-exterior; sec-nport",
     "fiis-br": "cvm-fii; b3", "reits-int": "krx; sec-listas; hkex", "cambio-usd": "bcb-cambio", "cambio-eur": "bcb-cambio",
     "cambio-gbp": "bcb-cambio", "cambio-chf": "bcb-cambio", "cambio-jpy": "bcb-cambio",
     "commodities-ouro": "worldbank", "commodities-prata": "worldbank", "commodities-petroleo": "eia",
     "cripto-btc": "bitcoin-bisq; cripto", "cripto-eth": "ethereum-dex; cripto", "etfs-br": "cvm-fundos; b3 --etfs",
-    "etfs-us": "nasdaq; sec-nport; tiingo", "etfs-eu": "esma", "etfs-int": "hkex; esma",
+    "etfs-us": "nasdaq; sec-nport; tiingo", "etfs-eu": "esma", "etfs-int": "cmf-chile; hkex",
 }

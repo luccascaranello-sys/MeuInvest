@@ -19,11 +19,13 @@ HOSTS = frozenset({
     "firds.esma.europa.eu", "www.hkex.com.hk", "www.treasurydirect.gov", "api.eia.gov",
     "thedocs.worldbank.org", "community-api.coinmetrics.io", "api.tiingo.com", "raw.githubusercontent.com",
     "www.bundesbank.de", "markets.bisq.network",
-    "cashlogy.kr", "data-api.ecb.europa.eu", "eth.drpc.org", "coins.llama.fi",
+    "cashlogy.kr", "data-api.ecb.europa.eu", "eth.drpc.org", "coins.llama.fi", "fileservice.sparcero.com",
+    "www.cmfchile.cl", "data.bis.org",
 })
 INTERVALO = {"www.sec.gov": 0.15, "www.treasurydirect.gov": 0.6, "api.tiingo.com": 1.0,
              "community-api.coinmetrics.io": 0.7, "www.bundesbank.de": 0.5,
-             "markets.bisq.network": 0.8, "cashlogy.kr": 0.9, "eth.drpc.org": 0.8, "coins.llama.fi": 0.5}
+             "markets.bisq.network": 0.8, "cashlogy.kr": 0.9, "eth.drpc.org": 0.8, "coins.llama.fi": 0.5,
+             "fileservice.sparcero.com": 0.65, "www.cmfchile.cl": 1.0}
 MB = 1024 * 1024
 
 

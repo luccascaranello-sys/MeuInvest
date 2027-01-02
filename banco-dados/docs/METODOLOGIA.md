@@ -69,6 +69,31 @@ dividindo a taxa BRL por euro pela taxa KRW por euro, ambas do BCE no mesmo dia.
 - [Korea Association of Real Estate Investment Trusts](https://www.kareit.or.kr/en/invest/page2.php)
 - [Banco Central Europeu, taxas de referência](https://data.ecb.europa.eu/data/datasets/EXR)
 
+## Ações da Xetra e títulos corporativos em Stuttgart
+
+A série de ações usa o último negócio elegível da sessão regular da Xetra
+no último pregão de cada mês. Para títulos corporativos, usa a mediana de
+preços em percentual do valor nominal na sessão mais recente entre as três
+últimas do mês com pelo menos dois negócios distintos de EUR 1.000 nominais
+ou mais. O maior preço dessa amostra deve estar até 4% acima do menor.
+
+Os retornos medem variação de preço sem incluir dividendos ou cupons. A série
+em reais usa a PTAX da data de cada observação.
+
+- [Market data by Sparcero, arquivos MiFID II](https://fileservice.sparcero.com/)
+- [Deutsche Börse, sessão regular da Xetra](https://live.deutsche-boerse.com/equity/sap-se?lang=en)
+- [Börse Stuttgart, convenção de preços de títulos](https://www.boerse-stuttgart.de/en/products/bonds/)
+- [Südzucker, XS2970728205](https://www.luxse.com/security/XS2970728205/419133)
+- [Mercedes-Benz, DE000A3LH6U5](https://live.deutsche-boerse.com/bond/de000a3lh6u5-mercedes-benz-international-finance-b-v-3-7-23-31)
+- [Mercedes-Benz, DE000A3LSYG8](https://live.deutsche-boerse.com/anleihe/de000a3lsyg8-mercedes-benz-international-finance-b-v-3-24-27)
+- [Heidelberg Materials, XS2577874782](https://www.heidelbergmaterials.com/en/pr-2023-01-16)
+- [MTU Aero Engines, XS2887896574](https://www.mtu.de/fileadmin/EN/5_Investors/6_Rating_Bond/2024_MTU_fixed_rate_notes_Prospectus.pdf)
+- [E.ON, XS2791960664](https://www.borsaitaliana.it/borsa/obbligazioni/eurotlx/scheda/XS2791960664-ETLX.html?lang=en)
+- [Bayer, XS2630111719](https://www.luxse.com/security/XS2630111719/380452)
+- [Porsche Automobil Holding, XS2615940215 e XS2802892054](https://www.porsche-se.com/investor-relations/finanzierung)
+- [Fresenius Medical Care, XS2530444624](https://freseniusmedicalcare.com/en/investors/creditor-relations/bond-2022-2027/)
+- [DHL, XS3032045471](https://live.deutsche-boerse.com/bond/xs3032045471-deutsche-post-ag-3-25-30)
+
 ## Valores unitários a partir do CDA
 
 A CVM publica o valor de mercado e a quantidade das posições declaradas por fundos.
@@ -100,3 +125,21 @@ podem refletir desdobramentos ou grupamentos sem registro de ajuste.
 - [iShares, CSPX](https://www.ishares.com/uk/individual/en/products/253743/cspx)
 - [iShares, IWDA](https://www.ishares.com/gls-download/literature/fact-sheet/swda-ishares-core-msci-world-ucits-etf-fund-fact-sheet-en-gb.pdf#page=3)
 - [Vanguard, VWRA](https://www.vanguard.co.uk/professional/product/etf/equity/9679/ftse-all-world-ucits-etf-usd-accumulating)
+
+## ETFs da Bolsa de Santiago
+
+A série patrimonial usa o campo `Valor Libro` da classe `UNICA` na consulta
+`Valores Cuota` da Comisión para el Mercado Financiero (CMF) do Chile. O cálculo
+mede a variação nominal do valor por cota em pesos chilenos, sem reinvestimento
+de distribuições e sem usar preços negociados em bolsa. Em reais, converte as duas
+pontas pela razão entre os câmbios diários BRL/USD e CLP/USD do BIS (WS_XRU).
+São usadas as datas úteis com a cota explicitamente denominada em pesos chilenos
+e as duas taxas observadas. Cada mês precisa ter uma observação elegível.
+
+A série de CFISP500 começa em 31/03/2023, início do histórico da estratégia S&P 500
+divulgado pela gestora. O fundo antes seguia uma estratégia imobiliária.
+
+- [CMF Chile, consulta Valores Cuota](https://www.cmfchile.cl/institucional/mercados/entidad.php?control=svs&mercado=V&pestania=7&rut=9705&tipoentidad=FIRES&vig=VI)
+- [BIS, câmbio bilateral diário](https://data.bis.org/topics/XRU)
+- [Singular, composição e listagem dos ETFs](https://singularam.cl/singular-etf/)
+- [Singular, histórico da estratégia S&P 500](https://singularam.cl/etf/sp-500/)

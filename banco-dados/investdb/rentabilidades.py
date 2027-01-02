@@ -83,7 +83,9 @@ def periodo(ativo, serie, dados, eventos, cobertura, data_base: date, anos: int)
     motivos_lacuna = {"cvm-cda": "sem marcação concordante no CDA", "cvm-cda-ext": "sem marcação concordante no CDA",
                       "bundesbank": "sem preço de referência do Bundesbank",
                       "ethereum-dex": "sem negociações concordantes na Uniswap",
-                      "bisq": "sem negociações concordantes na Bisq"}
+                      "bisq": "sem negociações concordantes na Bisq",
+                      "cmf-chile": "sem valor patrimonial da CMF e câmbio do BIS na mesma data",
+                      "sparcero": "sem observação mensal elegível no arquivo da Sparcero"}
     if serie["fonte_id"] in motivos_lacuna:
         meses_com_dados = {d[:7] for d, _ in dados if d0 <= d <= d1}
         meses = [alvo.isoformat()[:7], *calculo.meses_entre(alvo, data_base)]
@@ -133,6 +135,12 @@ def observacao(ativo, serie, tipo_fonte: str):
         partes.append("mediana de negócios em USD na Bisq em um dos últimos três dias do mês")
     if serie["fonte_id"] == "fsc-krx":
         partes.append("fechamento em KRW, sem reinvestir distribuições, com câmbio cruzado do Banco Central Europeu")
+    if serie["fonte_id"] == "sparcero":
+        partes.append("mediana de negócios em Stuttgart, em percentual do valor nominal, sem adicionar cupons"
+                      if ativo["tipo"] == "titulo" else
+                      "fechamento mensal da Xetra, sem adicionar dividendos")
+    if serie["fonte_id"] == "cmf-chile":
+        partes.append("valor contábil por cota da CMF em pesos chilenos; conversão pelo câmbio cruzado do BIS (WS_XRU)")
     return "; ".join(partes) or None
 
 

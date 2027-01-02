@@ -7,10 +7,10 @@ As colunas de prazo contam ativos com retorno nominal em reais. Incluem referên
 | Renda fixa pública brasileira | 151 | 55 | 14 | 7 | 4 | Banco Central do Brasil - SGS, Tesouro Transparente - Tesouro Direto |
 | Renda fixa privada brasileira | 16754 | 1 | 1 | 1 | 1 | Banco Central do Brasil - SGS, CVM - Portal Dados Abertos |
 | Renda fixa pública internacional | 220 | 66 | 32 | 12 | 0 | Deutsche Bundesbank |
-| Renda fixa privada internacional | 0 | 0 | 0 | 0 | 0 | — |
+| Renda fixa privada internacional | 11 | 11 | 0 | 0 | 0 | Market data by Sparcero |
 | Ações brasileiras | 782 | 197 | 154 | 48 | 0 | CVM - Composição e Diversificação das Aplicações |
 | Ações americanas | 6 | 5 | 1 | 0 | 0 | CVM - CDA, investimento no exterior |
-| Ações europeias | 0 | 0 | 0 | 0 | 0 | — |
+| Ações europeias | 12 | 12 | 0 | 0 | 0 | Market data by Sparcero |
 | Ações de outros mercados | 8 | 8 | 7 | 0 | 0 | Financial Services Commission / KRX — CSVs de cashlogy.kr |
 | Fundos brasileiros | 58079 | 22426 | 12952 | 6029 | 1603 | CVM - Portal Dados Abertos |
 | Fundos internacionais | 2 | 2 | 0 | 0 | 0 | CVM - CDA, investimento no exterior |
@@ -29,7 +29,7 @@ As colunas de prazo contam ativos com retorno nominal em reais. Incluem referên
 | ETFs brasileiros | 210 | 64 | 22 | 0 | 0 | CVM - Portal Dados Abertos, CVM - Composição e Diversificação das Aplicações |
 | ETFs americanos | 2 | 1 | 1 | 0 | 0 | CVM - CDA, investimento no exterior |
 | ETFs europeus | 2 | 2 | 0 | 0 | 0 | CVM - CDA, investimento no exterior |
-| ETFs internacionais | 0 | 0 | 0 | 0 | 0 | — |
+| ETFs internacionais | 6 | 6 | 3 | 0 | 0 | Comisión para el Mercado Financiero — Chile |
 
 Consulte o [mapa de fontes](../../banco-dados/docs/FONTES.md) para as lacunas e licenças.
 

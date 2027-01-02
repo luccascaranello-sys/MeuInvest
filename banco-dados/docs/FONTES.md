@@ -14,6 +14,7 @@ verifique antes de publicar. Nada aqui é parecer jurídico sobre licenças.
 | CVM CDA | Valores unitários de ações, ETFs e cotas de fundos conciliados entre carteiras declaradas | Arquivos desde 2005, com cobertura variável por ativo | Grátis | ZIP mensal ou anual, exclui posições confidenciais | Sim, citando (ODbL). Conferido |
 | Financial Services Commission / KRX | Fechamentos de ações e REITs coreanos | Desde 2020 ou desde a listagem | Grátis | CSVs por papel em [cashlogy.kr](https://cashlogy.kr/en/korea-stock-data) | [KOGL Tipo 1](https://www.data.go.kr/data/15094808/openapi.do) e [termos da fonte dos CSVs](https://cashlogy.kr/terms), § 4. Citar FSC, KRX e cashlogy.kr |
 | Banco Central Europeu | Taxas de referência para o câmbio cruzado KRW/BRL | Diário | Grátis | API EXR | [Termos do BCE](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html). Citar a fonte e indicar cálculos derivados |
+| Sparcero | Negócios em Xetra e Stuttgart publicados sob MiFID II | Desde setembro de 2025 nos mercados utilizados | Grátis | Arquivos diários públicos | [MiFID II / MiFIR](https://sparcero.com/mifid-ii-data-licence/), acesso gratuito aos dados publicados, com o crédito Market data by Sparcero |
 | B3 COTAHIST | Ações, BDR, FII, ETF, com deslistados | Desde 1986, sem proventos | Download grátis | Arquivos grandes | **Não sem autorização da B3.** Conferido |
 | Nasdaq Trader | Listados nos EUA | Só lista atual | Grátis | Arquivo único | Termos não conferidos |
 | SEC EDGAR / N-PORT | CIK, SIC, classes; retorno total mensal de fundos e ETFs | N-PORT desde out/2019, trimestral | Grátis | User-Agent com contato; 10 req/s | N-PORT em domínio público (conferido) |
@@ -43,10 +44,10 @@ verifique antes de publicar. Nada aqui é parecer jurídico sobre licenças.
 | RF pública BR | Tesouro | Tesouro; índice Selic | 1-20 (título só enquanto existiu) | Gratuita |
 | RF privada BR | CVM ofertas | Só índice CDI | CDI: 1-20 | **Sem fonte gratuita de preço** (ANBIMA paga) |
 | RF pública int. | Deutsche Bundesbank | Preços limpos de referência em Frankfurt | Conforme o título e o histórico em XLSX | Alemanha. Para os EUA, o FedInvest requer verificação de autorização de exibição |
-| RF privada int. | - | - | - | **Sem fonte gratuita licenciada.** Pagas: ICE, Bloomberg, LSEG, FINRA TRACE (não conferidas) |
+| RF privada int. | Emissores e bolsas | Medianas mensais de negócios de títulos corporativos em Stuttgart, via Sparcero | 1 ano nas séries verificadas | Preço em percentual do valor nominal, sem adicionar cupons |
 | Ações BR | CVM CDA; B3 | Valores unitários conciliados no CDA; B3 para preços diretos | 1, 5 e 10 nas séries atualmente verificadas | CDA aberto. Preço direto da B3 depende de autorização |
 | Ações EUA | CVM CDA; Nasdaq Trader; SEC | Valores unitários em reais, conciliados no CDA para os códigos confirmados | 1 e 5 nas séries atualmente verificadas | CDA aberto. Provedores de preços diretos exigem contrato de exibição |
-| Ações Europa | ESMA (UE/EEE) | Provedor pago | - | Reino Unido (FCA) e Suíça (SIX) pendentes |
+| Ações Europa | Xetra; ESMA (UE/EEE) | Fechamentos de ação na Xetra, via Sparcero | 1 ano nas séries verificadas | Seleção de ações alemãs |
 | Ações outros | FSC / KRX | Fechamentos em KRW | 1 e 5 conforme o papel | Seleção de ações sul-coreanas |
 | Fundos BR | CVM | CVM (cota) | 1-20 | Gratuita |
 | Fundos int. | CVM CDA; SEC (EUA) | Valor unitário em reais para classes de fundos verificadas no CDA; N-PORT complementar | 1 ano nas séries do CDA verificadas | CDA aberto. Arquivo de carga do N-PORT indisponível no ambiente |
@@ -59,10 +60,14 @@ verifique antes de publicar. Nada aqui é parecer jurídico sobre licenças.
 | ETFs BR | CVM CDA; cadastro CVM | Valores unitários conciliados no CDA | 1 e 5 nas séries atualmente verificadas | CDA aberto |
 | ETFs EUA | CVM CDA; identificação do emissor | Valores unitários em reais, conciliados no CDA; N-PORT como fonte complementar | 1 e 5 nas séries atualmente verificadas | CDA aberto. Arquivo de carga do N-PORT indisponível no ambiente |
 | ETFs Europa | CVM CDA; identificação do emissor | Valores unitários em reais, conciliados no CDA para listagens verificadas | 1 nas séries atualmente verificadas | CDA aberto |
-| ETFs int. | HKEX; ESMA | Provedor pago | - | Preço exige licença |
+| ETFs int. | CMF Chile; Bolsa de Santiago | Valor patrimonial em CLP publicado pela CMF, com câmbio cruzado do BIS | 1 e 5 conforme a série | CMF e BIS autorizam a exibição com atribuição |
 
-A API da Financial Services Commission para [preços de ETFs da KRX](https://www.data.go.kr/data/15094806/openapi.do)
-permite reutilização com atribuição. A carga precisa de uma chave de acesso do portal coreano.
+A CMF disponibiliza os valores patrimoniais pela consulta **Valores Cuota** de cada fundo.
+A reprodução exige citar a CMF. O BIS autoriza a reutilização de suas estatísticas com
+atribuição, sem cobrança adicional ao leitor e sem sugerir endosso.
+
+- [CMF Chile, condições de reprodução](https://www.cmfchile.cl/cmf/principal/La-CMF/Politicas-institucionales/1833%3ADescargo-de-Responsabilidades)
+- [BIS, termos de uso das estatísticas](https://data.bis.org/help/legal)
 
 ## Caminhos para as ações sem custo de redistribuição
 

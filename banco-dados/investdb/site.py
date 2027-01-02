@@ -215,7 +215,7 @@ def main():
         if args.atualizar:
             fontes = ["bcb-cambio", "bcb-indices", "tesouro", "cvm-fii", "cvm-fundos", "cvm-ofertas", "cvm-cda",
                       "cvm-cda-exterior", "worldbank", "espelho-petroleo", "bundesbank", "bitcoin-bisq",
-                      "ethereum-dex", "krx"]
+                      "ethereum-dex", "krx", "sparcero", "cmf-chile"]
             if os.environ.get("EIA_API_KEY"):
                 fontes.append("eia")
             if os.environ.get("SEC_USER_AGENT"):
@@ -227,7 +227,9 @@ def main():
                 ).fetchone()
                 desde = args.data_base.year - 1 if ja_carregado else None
                 try:
-                    janela_recente = 1 if ja_carregado and nome in ("bundesbank", "bitcoin-bisq", "ethereum-dex") else None
+                    janela_recente = 1 if ja_carregado and nome in (
+                        "bundesbank", "bitcoin-bisq", "ethereum-dex", "sparcero", "cmf-chile",
+                    ) else None
                     executar(conn, nome, argumentos(desde=desde, anos_precos=janela_recente,
                                                      data_base=args.data_base), cliente)
                 except Exception as erro:
