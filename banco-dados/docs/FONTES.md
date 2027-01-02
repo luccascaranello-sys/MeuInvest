@@ -25,7 +25,7 @@ verifique antes de publicar. Nada aqui é parecer jurídico sobre licenças.
 | Banco Mundial (Pink Sheet) | Ouro, prata | Média mensal desde 1960 | Grátis | Endereço da planilha muda | Sim, CC BY 4.0, citando |
 | Coin Metrics Community | BTC, ETH em US$ | BTC desde 2010; ETH desde 2015 | Grátis | Limite de requisições | **Só uso não comercial** (CC BY-NC 4.0). Conferido |
 | Bisq Markets | Negócios públicos de BTC/USD | Desde 2016, com liquidez variável | Grátis | API pública destinada a integrações de terceiros | Cálculo próprio sobre os negócios divulgados pela [rede Bisq](https://bisq.community/t/announcing-the-trading-api/3424) |
-| Ethereum / Uniswap v3 | Negócios no pool WETH/USDC | Desde 2021 | Grátis | Arquivos públicos de eventos da Ethereum | [AWS Public Blockchain Data](https://registry.opendata.aws/aws-public-blockchain/), com atribuição |
+| Ethereum / Uniswap v3 | Negócios no pool WETH/USDC | Desde 2021 | Grátis | Registros públicos da Ethereum via [RPC público](https://drpc.org/docs/ethereum-api/eventlogs/eth_getLogs) | Cálculo do MeuInvest sobre eventos públicos da Ethereum. Conferência por amostragem no [AWS Public Blockchain Data](https://registry.opendata.aws/aws-public-blockchain/) |
 | Tiingo | Preços, dividendos, splits (EUA) | Longo | Pago para redistribuir | Por plano | Planos comuns: só uso próprio. Conferido |
 | ANBIMA | IMA, IDA, debêntures | Longo | Contrato | - | **Não**: camada pública só consultar/citar. Conferido |
 

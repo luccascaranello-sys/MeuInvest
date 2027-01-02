@@ -18,7 +18,7 @@ HOSTS = frozenset({
     "dados.cvm.gov.br", "www.nasdaqtrader.com", "www.sec.gov", "registers.esma.europa.eu",
     "firds.esma.europa.eu", "www.hkex.com.hk", "www.treasurydirect.gov", "api.eia.gov",
     "thedocs.worldbank.org", "community-api.coinmetrics.io", "api.tiingo.com", "raw.githubusercontent.com",
-    "www.bundesbank.de", "aws-public-blockchain.s3.us-east-2.amazonaws.com", "markets.bisq.network",
+    "www.bundesbank.de", "markets.bisq.network",
     "cashlogy.kr", "data-api.ecb.europa.eu", "eth.drpc.org", "coins.llama.fi",
 })
 INTERVALO = {"www.sec.gov": 0.15, "www.treasurydirect.gov": 0.6, "api.tiingo.com": 1.0,

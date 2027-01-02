@@ -1,6 +1,6 @@
 # Relatório de cobertura
 
-Data-base: **2026-11-30**. Gerado em 2027-01-02 03:23 UTC.
+Data-base: **2026-11-30**. Gerado em 2027-01-02 03:29 UTC.
 
 **Carga provisória:** há números de espelhos no GitHub (fontes `espelho-*`), não das fontes oficiais. Refazer com os conectores oficiais antes de publicar.
 
@@ -29,7 +29,7 @@ As colunas 1, 5, 10 e 20 anos contam ativos com rentabilidade **nominal em reais
 | Prata | 1 | 0 | 1 | 1 | 1 | 1 | 1 |
 | Petróleo | 2 | 0 | 2 | 2 | 2 | 2 | 2 |
 | Bitcoin | 1 | 0 | 1 | 1 | 1 | 0 | 0 |
-| Ethereum | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| Ethereum | 1 | 0 | 1 | 1 | 1 | 0 | 0 |
 | ETFs brasileiros | 210 | 13 | 210 | 64 | 22 | 0 | 0 |
 | ETFs americanos | 5836 | 0 | 2 | 1 | 1 | 0 | 0 |
 | ETFs europeus | 2 | 0 | 2 | 2 | 0 | 0 | 0 |
@@ -58,7 +58,7 @@ As colunas 1, 5, 10 e 20 anos contam ativos com rentabilidade **nominal em reais
 - **Prata**: fontes worldbank. Vazios: nenhum campo vazio.
 - **Petróleo**: fontes espelho-eia. Vazios: nenhum campo vazio.
 - **Bitcoin**: fontes bisq, espelho-coinmetrics. Vazios: histórico insuficiente: série começa em (data) (2 campos).
-- **Ethereum**: fontes espelho-coinmetrics. Vazios: sem série de preços carregada (4 campos).
+- **Ethereum**: fontes espelho-coinmetrics, ethereum-dex. Vazios: histórico insuficiente: série começa em (data) (2 campos).
 - **ETFs brasileiros**: fontes cvm, cvm-cda. Vazios: série termina em (data), antes da data-base (484 campos); histórico insuficiente: série começa em (data) (251 campos).
 - **ETFs americanos**: fontes cvm-cda-ext, espelho-nasdaq. Vazios: sem preço: não há fonte gratuita com licença de exibição (ver docs/FONTES.md) (23336 campos); série termina em (data), antes da data-base (4 campos).
 - **ETFs europeus**: fontes cvm-cda-ext. Vazios: histórico insuficiente: série começa em (data) (6 campos).
@@ -82,6 +82,7 @@ desatualizada: 6332, lacuna: 3328, nao_positivo: 1, salto: 6646
 | cvm-fundos | ok | 58111 | 3915891 | 2027-01-01 17:33 |
 | cvm-ofertas | ok | 17314 | 0 | 2027-01-01 17:36 |
 | espelhos | ok | 11746 | 69982 | 2026-12-30 01:18 |
+| ethereum-dex | ok | 1 | 66 | 2027-01-02 03:26 |
 | krx | ok | 13 | 21449 | 2027-01-02 03:16 |
 | tesouro | ok | 150 | 180305 | 2027-01-01 17:49 |
 | treasury-lista | ok | 5136 | 0 | 2027-01-01 17:40 |

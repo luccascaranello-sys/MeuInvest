@@ -25,7 +25,7 @@ As colunas de prazo contam ativos com retorno nominal em reais. Incluem referên
 | Prata | 1 | 1 | 1 | 1 | 1 | Banco Mundial - Pink Sheet |
 | Petróleo | 2 | 2 | 2 | 2 | 2 | Espelho GitHub datasets/oil-prices (EIA) |
 | Bitcoin | 1 | 1 | 1 | 0 | 0 | Bisq Markets — negócios BTC/USD |
-| Ethereum | 0 | 0 | 0 | 0 | 0 | — |
+| Ethereum | 1 | 1 | 1 | 0 | 0 | Blockchain Ethereum — Uniswap v3 |
 | ETFs brasileiros | 210 | 64 | 22 | 0 | 0 | CVM - Portal Dados Abertos, CVM - Composição e Diversificação das Aplicações |
 | ETFs americanos | 2 | 1 | 1 | 0 | 0 | CVM - CDA, investimento no exterior |
 | ETFs europeus | 2 | 2 | 0 | 0 | 0 | CVM - CDA, investimento no exterior |

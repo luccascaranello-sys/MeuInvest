@@ -24,5 +24,5 @@ CONECTORES = {
 # Ordem da atualização automática (ficam fora os que exigem arquivo ou contrato).
 ATUALIZACAO = ["bcb-cambio", "bcb-indices", "tesouro", "bundesbank", "b3", "cvm-fii", "cvm-fundos", "cvm-ofertas",
                "nasdaq", "sec-listas", "sec-nport", "esma", "hkex", "eia", "worldbank",
-               "bitcoin-bisq", "krx", "cripto"]
+               "bitcoin-bisq", "ethereum-dex", "krx", "cripto"]
 EXIGE_VARIAVEL = {"sec-listas": "SEC_USER_AGENT", "sec-nport": "SEC_USER_AGENT", "eia": "EIA_API_KEY"}

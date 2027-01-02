@@ -4,19 +4,14 @@ from __future__ import annotations
 import csv
 import json
 import math
-from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
-from pathlib import Path
 from statistics import median
-from urllib.parse import quote, urlencode
-from xml.etree import ElementTree as ET
 
 from .. import calculo, db
 
 FONTE = "ethereum-dex"
 POOL = "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640"
 SWAP = "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
-ORIGEM = "https://aws-public-blockchain.s3.us-east-2.amazonaws.com"
 RPC = "https://eth.drpc.org/"
 BLOCOS = "https://coins.llama.fi/block/ethereum/"
 INICIO = date(2021, 6, 1)
@@ -84,57 +79,6 @@ def referencia(logs, corte):
     return median(precos)
 
 
-def particao(cliente, dia):
-    prefixo = f"v1.0/eth/logs/date={dia}/"
-    query = urlencode({"list-type": 2, "prefix": prefixo})
-    lista = ET.fromstring(cliente.obter(f"{ORIGEM}/?{query}"))
-    if lista.findtext("{*}IsTruncated") != "false":
-        raise ValueError(f"listagem incompleta dos eventos de Ethereum em {dia}")
-    return [f"{ORIGEM}/{quote(chave, safe='=/')}" for chave in
-            (x.text or "" for x in lista.findall(".//{*}Key"))
-            if chave.startswith(prefixo) and chave.endswith(".parquet")]
-
-
-def ponto(conectar, dia, arquivos):
-    if not arquivos:
-        return None
-    fim = datetime.combine(dia + timedelta(days=1), datetime.min.time())
-    with conectar() as consulta:
-        consulta.execute("LOAD httpfs")
-        linhas = consulta.execute(
-            "SELECT data, block_number, log_index, transaction_hash, block_timestamp FROM read_parquet(?) "
-            "WHERE block_timestamp >= ? AND block_timestamp < ? AND address = ? AND topics[1] = ?",
-            [arquivos, fim - timedelta(minutes=30), fim, POOL, SWAP],
-        ).fetchall()
-    logs = [{"address": POOL, "topics": [SWAP], "data": dados, "blockNumber": hex(bloco),
-             "logIndex": hex(indice), "transactionHash": tx,
-             "timeStamp": hex(int(momento.replace(tzinfo=timezone.utc).timestamp()))}
-            for dados, bloco, indice, tx, momento in linhas]
-    return referencia(logs, int(fim.replace(tzinfo=timezone.utc).timestamp()))
-
-
-def obter_pontos(cliente, desde, base):
-    try:
-        import duckdb
-    except ImportError:
-        raise RuntimeError("instale duckdb para consultar o histórico público de Ethereum") from None
-    extensoes = Path(cliente.cache, "duckdb").resolve()
-
-    def conectar():
-        return duckdb.connect(config={"threads": 1, "extension_directory": str(extensoes)})
-
-    with conectar() as consulta:
-        consulta.execute("INSTALL httpfs")
-    dias, mes = [], desde
-    while mes <= base:
-        dias.append(min(calculo.fim_de_mes(mes), base))
-        mes = calculo.somar_meses(mes, 1)
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        consultas = [pool.submit(ponto, conectar, dia, particao(cliente, dia)) for dia in dias]
-        for dia, consulta in zip(dias, consultas):
-            yield dia, consulta.result()
-
-
 def ler_pontos(arquivo, inicio, base):
     pontos = {}
     with open(arquivo, newline="", encoding="utf-8-sig") as entrada:
@@ -155,11 +99,15 @@ def carregar(conn, cont, args, cliente):
         pontos = ler_pontos(args.arquivo, desde, base)
     else:
         pontos = []
-        for dia, preco in obter_pontos(cliente, desde, base):
+        mes = desde
+        while mes <= base:
+            dia = min(calculo.fim_de_mes(mes), base)
+            preco = ponto_rpc(cliente, dia)
             if preco is not None:
                 pontos.append((dia.isoformat(), preco))
             else:
                 cont.ignorados += 1
+            mes = calculo.somar_meses(mes, 1)
     if not pontos:
         raise RuntimeError("nenhuma janela mensal de Ether com negociações concordantes")
     ativo = db.gravar_ativo(

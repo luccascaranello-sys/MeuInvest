@@ -53,7 +53,8 @@ aproximação de um dólar, e o valor em reais é convertido pela PTAX.
 
 - [Bisq Markets](https://markets.bisq.network/docs/api)
 - [Uniswap v3, cálculo de preço do pool](https://blog.uniswap.org/uniswap-v3-math-primer)
-- [AWS Public Blockchain Data](https://registry.opendata.aws/aws-public-blockchain/), acessado em 01/01/2027.
+- [dRPC, consulta aos eventos públicos da Ethereum](https://drpc.org/docs/ethereum-api/eventlogs/eth_getLogs)
+- [AWS Public Blockchain Data, conferência de eventos](https://registry.opendata.aws/aws-public-blockchain/)
 
 ## Ações e REITs sul-coreanos
 
