@@ -80,12 +80,16 @@ def periodo(ativo, serie, dados, eventos, cobertura, data_base: date, anos: int)
             raise SemDados(f"histórico insuficiente: série começa em {dados[0][0]}")
         raise SemDados(f"lacuna na série perto de {alvo.isoformat()}")
     d0, d1 = inicio[0], fim[0]
-    if serie["fonte_id"] in ("cvm-cda", "cvm-cda-ext"):
+    motivos_lacuna = {"cvm-cda": "sem marcação concordante no CDA", "cvm-cda-ext": "sem marcação concordante no CDA",
+                      "bundesbank": "sem preço de referência do Bundesbank",
+                      "ethereum-dex": "sem negociações concordantes na Uniswap",
+                      "bisq": "sem negociações concordantes na Bisq"}
+    if serie["fonte_id"] in motivos_lacuna:
         meses_com_dados = {d[:7] for d, _ in dados if d0 <= d <= d1}
         meses = [alvo.isoformat()[:7], *calculo.meses_entre(alvo, data_base)]
         faltam = [mes for mes in meses if mes not in meses_com_dados]
         if faltam:
-            raise SemDados(f"sem marcação concordante no CDA em {faltam[0]}")
+            raise SemDados(f"{motivos_lacuna[serie['fonte_id']]} em {faltam[0]}")
     if serie["base"] == "total":
         return calculo.retorno_periodo(dados, [], d0, d1), "total", d0, d1
     if serie["tipo"] in ("fechamento", "cota") and ativo["tipo"] in TIPOS_NEGOCIADOS:
@@ -121,6 +125,14 @@ def observacao(ativo, serie, tipo_fonte: str):
         partes.append("valor de mercado por unidade nas carteiras declaradas à CVM; sem ajuste de proventos ou desdobramentos")
     if serie["fonte_id"] == "cvm-cda-ext":
         partes.append("valor de mercado por unidade declarado em reais à CVM; sem ajuste de proventos ou desdobramentos")
+    if serie["fonte_id"] == "bundesbank":
+        partes.append("preço limpo de referência em Frankfurt, sem juros acumulados nem cupons")
+    if serie["fonte_id"] == "ethereum-dex":
+        partes.append("referência mensal da Uniswap v3 em USDC, usado como aproximação de 1 USD")
+    if serie["fonte_id"] == "bisq":
+        partes.append("mediana de negócios em USD na Bisq em um dos últimos três dias do mês")
+    if serie["fonte_id"] == "fsc-krx":
+        partes.append("fechamento em KRW, sem reinvestir distribuições, com câmbio cruzado do Banco Central Europeu")
     return "; ".join(partes) or None
 
 

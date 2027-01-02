@@ -4,11 +4,19 @@ from decimal import Decimal
 
 from investdb import db
 from investdb.conectores.cvm_cda import serie_do_arquivo, valor_unitario
-from investdb.conectores.cvm_cda_exterior import series_do_arquivo
+from investdb.conectores.cvm_cda_exterior import identificar, series_do_arquivo
 from .apoio import Pasta, banco, rodar
 
 
 class CDATest(unittest.TestCase):
+    def test_fundo_offshore_exige_a_classe_e_o_emissor(self):
+        posicao = {"CD_ATIVO_BV_MERC": " bb gl fx cli ", "EMISSOR": "BB GLOBAL FIXED INCOME",
+                   "BV_MERC": "IRISH STOCK EXCHANGE", "PAIS": "IRLANDA", "TP_ATIVO": "Fundos Offshore"}
+        self.assertEqual(identificar(posicao), "BB GL FX CLI")
+        self.assertIsNone(identificar({**posicao, "CD_ATIVO_BV_MERC": "BB GL FX CLII"}))
+        self.assertIsNone(identificar({**posicao, "EMISSOR": "OUTRO FUNDO"}))
+        self.assertIsNone(identificar({**posicao, "PAIS": "BRASIL"}))
+
     def test_reconciliacao_em_centavos(self):
         self.assertEqual(valor_unitario("203", "3735.20"), Decimal("18.40"))
         self.assertIsNone(valor_unitario("203", "3736.70"))

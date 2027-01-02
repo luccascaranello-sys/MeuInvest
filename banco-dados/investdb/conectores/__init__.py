@@ -1,9 +1,16 @@
 """Registro dos conectores. Cada um recebe (conn, contadores, args, cliente)."""
-from . import b3, bcb, commodities, cripto, cvm, cvm_cda, cvm_cda_exterior, esma, espelhos, hkex, nasdaq, precos, sec, tesouro, tesouro_eua
+from . import (
+    b3, bcb, bitcoin_bisq, bundesbank, commodities, cripto, cvm, cvm_cda, cvm_cda_exterior,
+    esma, espelhos, ethereum_dex, hkex, krx, nasdaq, precos, sec, tesouro, tesouro_eua,
+)
 
 CONECTORES = {
     "bcb-cambio": bcb.carregar_cambio, "bcb-indices": bcb.carregar_indices, "tesouro": tesouro.carregar,
     "treasury": tesouro_eua.carregar, "treasury-lista": tesouro_eua.carregar_lista,
+    "bundesbank": bundesbank.carregar,
+    "bitcoin-bisq": bitcoin_bisq.carregar,
+    "ethereum-dex": ethereum_dex.carregar,
+    "krx": krx.carregar,
     "b3": b3.carregar, "cvm-fundos": cvm.carregar_fundos,
     "cvm-fii": cvm.carregar_fii, "cvm-ofertas": cvm.carregar_ofertas, "cvm-cda": cvm_cda.carregar, "nasdaq": nasdaq.carregar,
     "cvm-cda-exterior": cvm_cda_exterior.carregar,
@@ -15,6 +22,7 @@ CONECTORES = {
 }
 
 # Ordem da atualização automática (ficam fora os que exigem arquivo ou contrato).
-ATUALIZACAO = ["bcb-cambio", "bcb-indices", "tesouro", "treasury", "b3", "cvm-fii", "cvm-fundos", "cvm-ofertas",
-               "nasdaq", "sec-listas", "sec-nport", "esma", "hkex", "eia", "worldbank", "cripto"]
+ATUALIZACAO = ["bcb-cambio", "bcb-indices", "tesouro", "bundesbank", "b3", "cvm-fii", "cvm-fundos", "cvm-ofertas",
+               "nasdaq", "sec-listas", "sec-nport", "esma", "hkex", "eia", "worldbank",
+               "bitcoin-bisq", "krx", "cripto"]
 EXIGE_VARIAVEL = {"sec-listas": "SEC_USER_AGENT", "sec-nport": "SEC_USER_AGENT", "eia": "EIA_API_KEY"}

@@ -27,6 +27,40 @@ CANDIDATOS = {
     "IWDA": ("iShares Core MSCI World UCITS ETF", "etfs-eu", "LONDON", "LN"),
     "VWRA": ("Vanguard FTSE All-World UCITS ETF", "etfs-eu", "LONDON", "LN"),
 }
+COTAS_OFFSHORE = {
+    "BB GL FX CLI": ("BB Global Fixed Income Fund — Classe I", "BB GLOBAL FIXED INCOME",
+                     "IRLANDA", "ie:bb-global-fixed-income:class-i"),
+    "KADCLASC": ("Kadima Global — Classe C", "KADIMA GLOB CLASS C",
+                 "ILHAS CAYMAN", "ky:kadima-global:class-c"),
+}
+
+
+def identificar(registro):
+    codigo = " ".join((registro["CD_ATIVO_BV_MERC"] or "").upper().split())
+    partes = codigo.split()
+    ticker, *sufixos = partes or [""]
+    ativo = CANDIDATOS.get(ticker)
+    if ativo is None and codigo not in COTAS_OFFSHORE:
+        return None
+    mercado = sem_acentos(registro["BV_MERC"]).upper()
+    pais = sem_acentos(registro["PAIS"]).upper()
+    if codigo in COTAS_OFFSHORE:
+        _, emissor, pais_esperado, _ = COTAS_OFFSHORE[codigo]
+        nome_declarado = " ".join(sem_acentos(registro.get("EMISSOR", "")).upper().split())
+        if (registro.get("TP_ATIVO") == "Fundos Offshore" and pais == pais_esperado
+                and nome_declarado == emissor):
+            return codigo
+    if ativo is None:
+        return None
+    _, categoria, bolsa, sufixo = ativo
+    if sufixos and sufixos != [sufixo]:
+        return None
+    if categoria.endswith("-us"):
+        if pais == "ESTADOS UNIDOS DA AMERICA" and (bolsa in mercado or sufixos == [sufixo]):
+            return ticker
+    elif bolsa in mercado and sufixos == [sufixo]:
+        return ticker
+    return None
 
 
 def series_do_arquivo(arquivo, base):
@@ -38,19 +72,8 @@ def series_do_arquivo(arquivo, base):
         col = leitor.fieldnames
         fund = coluna(col, "CNPJ_FUNDO_CLASSE", "CNPJ_FUNDO")
         for r in leitor:
-            codigo, *sufixos = (r["CD_ATIVO_BV_MERC"] or "").strip().upper().split() or [""]
-            ativo = CANDIDATOS.get(codigo)
-            if ativo is None or r["DT_COMPTC"] > base.isoformat():
-                continue
-            _, categoria, bolsa, sufixo = ativo
-            mercado = sem_acentos(r["BV_MERC"]).upper()
-            pais = sem_acentos(r["PAIS"]).upper()
-            if sufixos and sufixos != [sufixo]:
-                continue
-            if categoria.endswith("-us"):
-                if pais != "ESTADOS UNIDOS DA AMERICA" or not (bolsa in mercado or sufixos == [sufixo]):
-                    continue
-            elif bolsa not in mercado or sufixos != [sufixo]:
+            codigo = identificar(r)
+            if codigo is None or r["DT_COMPTC"] > base.isoformat():
                 continue
             raiz = digitos(r[fund])[:8]
             try:
@@ -71,6 +94,24 @@ def series_do_arquivo(arquivo, base):
             yield codigo, dia, float(preco)
 
 
+def gravar_serie(conn, cont, codigo):
+    if codigo in COTAS_OFFSHORE:
+        nome, _, _, chave = COTAS_OFFSHORE[codigo]
+        ativo = db.gravar_ativo(conn, chave=chave, fonte=FONTE, visto_em=cont.visto_em, nome=nome,
+                                tipo="fundo", categoria="fundos-int", moeda="BRL", categoria_confirmada=True)
+        return db.gravar_serie(conn, ativo, FONTE, "cota", "BRL", "preco", prioridade=40,
+                               perspectiva="patrimonial")
+    nome, categoria, bolsa, sufixo = CANDIDATOS[codigo]
+    chave = f"us:ticker:{codigo}" if sufixo == "US" else f"lse:ticker:{codigo}"
+    ativo = db.gravar_ativo(
+        conn, chave=chave, fonte=FONTE, visto_em=cont.visto_em, nome=nome,
+        tipo="etf" if categoria.startswith("etfs-") else "acao", categoria=categoria,
+        moeda="BRL", mercado=bolsa, categoria_confirmada=True,
+        identificadores=[("ticker", codigo, bolsa)],
+    )
+    return db.gravar_serie(conn, ativo, FONTE, "fechamento", "BRL", "preco", prioridade=40)
+
+
 def carregar(conn, cont, args, cliente):
     base = args.data_base or calculo.data_base_padrao(date.today())
     if args.arquivo:
@@ -83,15 +124,7 @@ def carregar(conn, cont, args, cliente):
     for arquivo in arquivos:
         for codigo, dia, preco in series_do_arquivo(arquivo, base):
             if codigo not in ids:
-                nome, categoria, bolsa, sufixo = CANDIDATOS[codigo]
-                chave = f"us:ticker:{codigo}" if sufixo == "US" else f"lse:ticker:{codigo}"
-                ativo = db.gravar_ativo(
-                    conn, chave=chave, fonte=FONTE, visto_em=cont.visto_em, nome=nome,
-                    tipo="etf" if categoria.startswith("etfs-") else "acao", categoria=categoria,
-                    moeda="BRL", mercado=bolsa, categoria_confirmada=True,
-                    identificadores=[("ticker", codigo, bolsa)],
-                )
-                ids[codigo] = db.gravar_serie(conn, ativo, FONTE, "fechamento", "BRL", "preco", prioridade=40)
+                ids[codigo] = gravar_serie(conn, cont, codigo)
             cont.cotacoes += db.gravar_cotacoes(conn, ids[codigo], [(dia, preco)])
     cont.ativos = len(ids)
     if not cont.ativos:

@@ -11,16 +11,21 @@ verifique antes de publicar. Nada aqui é parecer jurídico sobre licenças.
 | BCB SGS | CDI (12), Selic (11), IPCA (433) | Décadas | Grátis | 10 anos por consulta em série diária | Sim, citando (ODbL). Conferido |
 | Tesouro Transparente | PU diário e cupons pagos | PU desde dez/2004; cupons desde jul/2012 | Grátis | Sem chave | ODbL, com atribuição ao Tesouro Nacional |
 | CVM Dados Abertos | Fundos, FII, ofertas | Fundos desde 2000; FII desde 2016 | Grátis | ZIPs mensais/anuais | Sim, citando (ODbL). Conferido |
-| CVM CDA | Valores unitários de ações e ETFs brasileiros e estrangeiros conciliados entre carteiras declaradas | Arquivos desde 2005, com cobertura variável por ativo | Grátis | ZIP mensal ou anual, exclui posições confidenciais | Sim, citando (ODbL). Conferido |
+| CVM CDA | Valores unitários de ações, ETFs e cotas de fundos conciliados entre carteiras declaradas | Arquivos desde 2005, com cobertura variável por ativo | Grátis | ZIP mensal ou anual, exclui posições confidenciais | Sim, citando (ODbL). Conferido |
+| Financial Services Commission / KRX | Fechamentos de ações e REITs coreanos | Desde 2020 ou desde a listagem | Grátis | CSVs por papel em [cashlogy.kr](https://cashlogy.kr/en/korea-stock-data) | [KOGL Tipo 1](https://www.data.go.kr/data/15094808/openapi.do) e [termos da fonte dos CSVs](https://cashlogy.kr/terms), § 4. Citar FSC, KRX e cashlogy.kr |
+| Banco Central Europeu | Taxas de referência para o câmbio cruzado KRW/BRL | Diário | Grátis | API EXR | [Termos do BCE](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html). Citar a fonte e indicar cálculos derivados |
 | B3 COTAHIST | Ações, BDR, FII, ETF, com deslistados | Desde 1986, sem proventos | Download grátis | Arquivos grandes | **Não sem autorização da B3.** Conferido |
 | Nasdaq Trader | Listados nos EUA | Só lista atual | Grátis | Arquivo único | Termos não conferidos |
 | SEC EDGAR / N-PORT | CIK, SIC, classes; retorno total mensal de fundos e ETFs | N-PORT desde out/2019, trimestral | Grátis | User-Agent com contato; 10 req/s | N-PORT em domínio público (conferido) |
 | ESMA FIRDS | Instrumentos em praças da UE | Arquivos semanais | Grátis | XML grande | Aviso legal não conferido |
 | HKEX | Ações, REITs, ETPs de Hong Kong | Só lista atual | Grátis | URL não conferida | Termos não conferidos |
-| US Treasury (TreasuryDirect, FedInvest) | Títulos e preço por CUSIP | Profundidade do FedInvest não conferida | Grátis | 1 consulta por data | Obra do governo dos EUA; termos do site não conferidos |
+| US Treasury (TreasuryDirect, FedInvest) | Títulos e preço por CUSIP | Consultas históricas por data | Grátis | 1 consulta por data | [Termos do TreasuryDirect](https://treasurydirect.gov/legal-information/terms/) limitam a cópia a uso pessoal não comercial. Exibição pública desabilitada |
+| Deutsche Bundesbank | Preço limpo de referência em EUR para Bunds, Bobls e Schätze | Planilhas mensais com os dias de negociação | Grátis | Arquivo do Bundesbank | [Seção 4.1 dos termos de uso](https://www.bundesbank.de/en/homepage/user-information/conditions-for-the-general-use-of-the-website-764706). Source: Deutsche Bundesbank |
 | EIA | Brent e WTI à vista | Desde 1986/1987 | Grátis | Chave de API | Obra do governo dos EUA, citando |
 | Banco Mundial (Pink Sheet) | Ouro, prata | Média mensal desde 1960 | Grátis | Endereço da planilha muda | Sim, CC BY 4.0, citando |
 | Coin Metrics Community | BTC, ETH em US$ | BTC desde 2010; ETH desde 2015 | Grátis | Limite de requisições | **Só uso não comercial** (CC BY-NC 4.0). Conferido |
+| Bisq Markets | Negócios públicos de BTC/USD | Desde 2016, com liquidez variável | Grátis | API pública destinada a integrações de terceiros | Cálculo próprio sobre os negócios divulgados pela [rede Bisq](https://bisq.community/t/announcing-the-trading-api/3424) |
+| Ethereum / Uniswap v3 | Negócios no pool WETH/USDC | Desde 2021 | Grátis | Arquivos públicos de eventos da Ethereum | [AWS Public Blockchain Data](https://registry.opendata.aws/aws-public-blockchain/), com atribuição |
 | Tiingo | Preços, dividendos, splits (EUA) | Longo | Pago para redistribuir | Por plano | Planos comuns: só uso próprio. Conferido |
 | ANBIMA | IMA, IDA, debêntures | Longo | Contrato | - | **Não**: camada pública só consultar/citar. Conferido |
 
@@ -37,24 +42,27 @@ verifique antes de publicar. Nada aqui é parecer jurídico sobre licenças.
 |---|---|---|---|---|
 | RF pública BR | Tesouro | Tesouro; índice Selic | 1-20 (título só enquanto existiu) | Gratuita |
 | RF privada BR | CVM ofertas | Só índice CDI | CDI: 1-20 | **Sem fonte gratuita de preço** (ANBIMA paga) |
-| RF pública int. | TreasuryDirect (só EUA) | FedInvest | Conforme o título | Outros países pendentes |
+| RF pública int. | Deutsche Bundesbank | Preços limpos de referência em Frankfurt | Conforme o título e o histórico em XLSX | Alemanha. Para os EUA, o FedInvest requer verificação de autorização de exibição |
 | RF privada int. | - | - | - | **Sem fonte gratuita licenciada.** Pagas: ICE, Bloomberg, LSEG, FINRA TRACE (não conferidas) |
 | Ações BR | CVM CDA; B3 | Valores unitários conciliados no CDA; B3 para preços diretos | 1, 5 e 10 nas séries atualmente verificadas | CDA aberto. Preço direto da B3 depende de autorização |
 | Ações EUA | CVM CDA; Nasdaq Trader; SEC | Valores unitários em reais, conciliados no CDA para os códigos confirmados | 1 e 5 nas séries atualmente verificadas | CDA aberto. Provedores de preços diretos exigem contrato de exibição |
 | Ações Europa | ESMA (UE/EEE) | Provedor pago | - | Reino Unido (FCA) e Suíça (SIX) pendentes |
-| Ações outros | HKEX; ESMA; BDRs da B3 | Provedor pago | - | Japão, Índia, Canadá, Austrália pendentes |
+| Ações outros | FSC / KRX | Fechamentos em KRW | 1 e 5 conforme o papel | Seleção de ações sul-coreanas |
 | Fundos BR | CVM | CVM (cota) | 1-20 | Gratuita |
-| Fundos int. | SEC (EUA) | N-PORT | 1 e 5 | UCITS sem fonte gratuita |
+| Fundos int. | CVM CDA; SEC (EUA) | Valor unitário em reais para classes de fundos verificadas no CDA; N-PORT complementar | 1 ano nas séries do CDA verificadas | CDA aberto. Arquivo de carga do N-PORT indisponível no ambiente |
 | FIIs | CVM | CVM (patrimonial); B3 (mercado) | 1, 5, 10 | 20 anos: CVM começa em 2016 |
-| REITs | SEC (SIC 6798); HKEX | Provedor pago | - | Preço exige licença |
+| REITs | FSC / KRX | Fechamentos em KRW | 1 e 5 conforme o papel | Seleção de REITs sul-coreanos |
 | Moedas (5) | fixa | PTAX | 1-20 | Gratuita |
 | Ouro, prata | fixa | Banco Mundial | 1-20 | Gratuita (média mensal). Preço diário LBMA exige licença (não conferido) |
 | Petróleo | fixa | EIA | 1-20 | Gratuita |
-| Bitcoin, Ethereum | fixa | Coin Metrics | 1, 5, 10 | Só não comercial; não existiam há 20 anos |
+| Bitcoin, Ethereum | fixa | Negócios da rede Bisq e da Uniswap v3 | Conforme as observações mensais disponíveis | Bitcoin em USD. Ether em USDC, usado como aproximação de USD. Coin Metrics em uso não comercial |
 | ETFs BR | CVM CDA; cadastro CVM | Valores unitários conciliados no CDA | 1 e 5 nas séries atualmente verificadas | CDA aberto |
 | ETFs EUA | CVM CDA; identificação do emissor | Valores unitários em reais, conciliados no CDA; N-PORT como fonte complementar | 1 e 5 nas séries atualmente verificadas | CDA aberto. Arquivo de carga do N-PORT indisponível no ambiente |
 | ETFs Europa | CVM CDA; identificação do emissor | Valores unitários em reais, conciliados no CDA para listagens verificadas | 1 nas séries atualmente verificadas | CDA aberto |
 | ETFs int. | HKEX; ESMA | Provedor pago | - | Preço exige licença |
+
+A API da Financial Services Commission para [preços de ETFs da KRX](https://www.data.go.kr/data/15094806/openapi.do)
+permite reutilização com atribuição. A carga precisa de uma chave de acesso do portal coreano.
 
 ## Caminhos para as ações sem custo de redistribuição
 
